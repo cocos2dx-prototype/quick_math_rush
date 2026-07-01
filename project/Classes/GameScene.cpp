@@ -7,6 +7,8 @@
 //
 
 #include "GameScene.hpp"
+#include "StyleGuide.h"
+#include "GameConfig.h"
 
 USING_NS_CC;
 
@@ -49,7 +51,7 @@ void GameScene::update(float delta) {
 
 void GameScene::onEnter() {
 	Scene::onEnter();
-
+    _startGame();
 }
 
 void GameScene::onExit() {
@@ -62,6 +64,9 @@ void GameScene::initValues() {
 	_winSize = Director::getInstance()->getWinSize();
 	_center = _winSize * 0.5f;
 	_safeArea = Director::getInstance()->getSafeAreaRect();
+    
+    _manager = std::make_unique<MathGameManager>();
+    _manager->setMode(MathModeType::Addition);
 }
 
 void GameScene::initObjects() {
@@ -97,6 +102,34 @@ void GameScene::initObjects() {
         pLabel->enableBold();
         _pLblEquation = pLabel;
     }
+    
+    // 4 Cell Answers
+    {
+        for (size_t i = 0; i < CELL_POSITIONS.size(); i++) {
+            Vec2 position = CELL_POSITIONS[i];
+            auto cellAnswer = CellAnswer::createCellAnswer();
+            this->addChild(cellAnswer, kChildTagCellAnswer);
+            cellAnswer->showDefaultAnswer();
+            cellAnswer->setNumber(static_cast<int>(i));
+            cellAnswer->setAnchorPoint(Vec2::ANCHOR_MIDDLE);
+            cellAnswer->setPosition(position);
+            
+            std::pair<int, CellAnswer*> pair = { i, cellAnswer };
+            _mapCellAnswerByIndex.insert(pair);
+        }
+    }
+}
+
+void GameScene::_startGame() {
+    Question q = _manager->getQuestion();
+    for (int i = 0; i < q.answers.size(); i++) {
+        int answer = q.answers[i];
+        auto cellAnswer = _mapCellAnswerByIndex.at(i);
+        cellAnswer->setNumber(answer);
+    }
+    
+    std::string strEquation = StringUtils::format(ADDITION_EQUATION.c_str(), q.A, q.op, q.B);
+    _pLblEquation->setString(strEquation);
 }
 
 #pragma mark - ### Public Methods ###

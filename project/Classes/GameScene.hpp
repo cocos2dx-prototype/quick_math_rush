@@ -10,6 +10,8 @@
 #define GameScene_hpp
 
 #include "cocos2d.h"
+#include "CellAnswer.hpp"
+#include "MathGameManager.hpp"
 
 class GameScene : public cocos2d::Scene {
 public:
@@ -22,6 +24,7 @@ public:
         kChildTagLblScore,
         kChildTagLblTimer,
         kChildTagLblEquation,
+        kChildTagCellAnswer
 	};
 
 public:
@@ -48,15 +51,18 @@ private:
     int numberA = 0;
     int numberB = 0;
     cocos2d::Label* _pLblEquation = nullptr;
+    
+    std::map<int, CellAnswer*> _mapCellAnswerByIndex;
+    
+    std::unique_ptr<MathGameManager> _manager;
 public:
 
 #pragma mark - ### Class Methods ###
 private:
 	void initValues();
 	void initObjects();
-
-public:
-
+    
+    void _startGame();
 };
 
 #endif /* GameScene_hpp */

@@ -41,6 +41,14 @@
 		BF1C47F01293687400B63C5D /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BF1C47EA1293683800B63C5D /* QuartzCore.framework */; };
 		C8133FDF2FF40C0C00AC663B /* GameScene.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FDE2FF40C0C00AC663B /* GameScene.cpp */; };
 		C8133FE02FF40C0C00AC663B /* GameScene.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FDE2FF40C0C00AC663B /* GameScene.cpp */; };
+		C8133FE32FF4D41E00AC663B /* CellAnswer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FE22FF4D41E00AC663B /* CellAnswer.cpp */; };
+		C8133FE42FF4D41E00AC663B /* CellAnswer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FE22FF4D41E00AC663B /* CellAnswer.cpp */; };
+		C8133FED2FF4E3C900AC663B /* AdditionMode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FEC2FF4E3C900AC663B /* AdditionMode.cpp */; };
+		C8133FEE2FF4E3C900AC663B /* AdditionMode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FEC2FF4E3C900AC663B /* AdditionMode.cpp */; };
+		C8133FF12FF4E6EE00AC663B /* MathGameManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FF02FF4E6EE00AC663B /* MathGameManager.cpp */; };
+		C8133FF22FF4E6EE00AC663B /* MathGameManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FF02FF4E6EE00AC663B /* MathGameManager.cpp */; };
+		C8133FF52FF4E72100AC663B /* MultiplicationMode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */; };
+		C8133FF62FF4E72100AC663B /* MultiplicationMode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */; };
 		D44C620C132DFF330009C878 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620B132DFF330009C878 /* OpenAL.framework */; };
 		D44C620E132DFF430009C878 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620D132DFF430009C878 /* AVFoundation.framework */; };
 		D44C6210132DFF4E0009C878 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620F132DFF4E0009C878 /* AudioToolbox.framework */; };
@@ -124,6 +132,18 @@
 		BF1C47EA1293683800B63C5D /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		C8133FDD2FF40C0C00AC663B /* GameScene.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = GameScene.hpp; sourceTree = "<group>"; };
 		C8133FDE2FF40C0C00AC663B /* GameScene.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GameScene.cpp; sourceTree = "<group>"; };
+		C8133FE12FF4D41E00AC663B /* CellAnswer.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = CellAnswer.hpp; sourceTree = "<group>"; };
+		C8133FE22FF4D41E00AC663B /* CellAnswer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = CellAnswer.cpp; sourceTree = "<group>"; };
+		C8133FE62FF4D53A00AC663B /* StyleGuide.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StyleGuide.h; sourceTree = "<group>"; };
+		C8133FE82FF4DB4000AC663B /* GameConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GameConfig.h; sourceTree = "<group>"; };
+		C8133FE92FF4E30300AC663B /* GameDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GameDefine.h; sourceTree = "<group>"; };
+		C8133FEA2FF4E35900AC663B /* IMathMode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IMathMode.h; sourceTree = "<group>"; };
+		C8133FEB2FF4E3C900AC663B /* AdditionMode.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = AdditionMode.hpp; sourceTree = "<group>"; };
+		C8133FEC2FF4E3C900AC663B /* AdditionMode.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = AdditionMode.cpp; sourceTree = "<group>"; };
+		C8133FEF2FF4E6EE00AC663B /* MathGameManager.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = MathGameManager.hpp; sourceTree = "<group>"; };
+		C8133FF02FF4E6EE00AC663B /* MathGameManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MathGameManager.cpp; sourceTree = "<group>"; };
+		C8133FF32FF4E72100AC663B /* MultiplicationMode.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = MultiplicationMode.hpp; sourceTree = "<group>"; };
+		C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MultiplicationMode.cpp; sourceTree = "<group>"; };
 		D44C620B132DFF330009C878 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		D44C620D132DFF430009C878 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		D44C620F132DFF4E0009C878 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
@@ -269,6 +289,18 @@
 				46880B8519C43A87006E1F66 /* AppDelegate.h */,
 				C8133FDD2FF40C0C00AC663B /* GameScene.hpp */,
 				C8133FDE2FF40C0C00AC663B /* GameScene.cpp */,
+				C8133FE12FF4D41E00AC663B /* CellAnswer.hpp */,
+				C8133FE22FF4D41E00AC663B /* CellAnswer.cpp */,
+				C8133FE62FF4D53A00AC663B /* StyleGuide.h */,
+				C8133FE82FF4DB4000AC663B /* GameConfig.h */,
+				C8133FE92FF4E30300AC663B /* GameDefine.h */,
+				C8133FEA2FF4E35900AC663B /* IMathMode.h */,
+				C8133FEB2FF4E3C900AC663B /* AdditionMode.hpp */,
+				C8133FEC2FF4E3C900AC663B /* AdditionMode.cpp */,
+				C8133FEF2FF4E6EE00AC663B /* MathGameManager.hpp */,
+				C8133FF02FF4E6EE00AC663B /* MathGameManager.cpp */,
+				C8133FF32FF4E72100AC663B /* MultiplicationMode.hpp */,
+				C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */,
 			);
 			name = Classes;
 			path = ../Classes;
@@ -420,10 +452,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				C8133FDF2FF40C0C00AC663B /* GameScene.cpp in Sources */,
+				C8133FF52FF4E72100AC663B /* MultiplicationMode.cpp in Sources */,
 				1AF87B781F6F77F7007BE51C /* AppController.mm in Sources */,
 				1AF87B8B1F6F782A007BE51C /* RootViewController.mm in Sources */,
+				C8133FF12FF4E6EE00AC663B /* MathGameManager.cpp in Sources */,
+				C8133FE32FF4D41E00AC663B /* CellAnswer.cpp in Sources */,
 				46880B8819C43A87006E1F66 /* AppDelegate.cpp in Sources */,
 				1AF87B8A1F6F7822007BE51C /* main.m in Sources */,
+				C8133FEE2FF4E3C900AC663B /* AdditionMode.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -432,8 +468,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				46880B8919C43A87006E1F66 /* AppDelegate.cpp in Sources */,
+				C8133FED2FF4E3C900AC663B /* AdditionMode.cpp in Sources */,
 				C8133FE02FF40C0C00AC663B /* GameScene.cpp in Sources */,
+				C8133FF22FF4E6EE00AC663B /* MathGameManager.cpp in Sources */,
 				503AE10517EB98FF00D1A890 /* main.cpp in Sources */,
+				C8133FE42FF4D41E00AC663B /* CellAnswer.cpp in Sources */,
+				C8133FF62FF4E72100AC663B /* MultiplicationMode.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -527,7 +567,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
 				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				CLANG_CXX_LANGUAGE_STANDARD = "c++0x";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_CXX_LIBRARY = "libc++";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
@@ -559,7 +599,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = YES;
 				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
-				CLANG_CXX_LANGUAGE_STANDARD = "c++0x";
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_CXX_LIBRARY = "libc++";
 				GCC_INLINES_ARE_PRIVATE_EXTERN = NO;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
