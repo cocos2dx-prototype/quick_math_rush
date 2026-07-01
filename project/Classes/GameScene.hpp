@@ -46,6 +46,7 @@ private:
     int _score = 0;
     cocos2d::Label* _pLblScore = nullptr;
     float _timeRemaining = 0.0f;
+    float _maxTimeCountDown = 0.0f;
     cocos2d::Label* _pLblTimer = nullptr;
     
     int numberA = 0;
@@ -63,6 +64,12 @@ private:
 	void initObjects();
     
     void _startGame();
+    void _newQuestion();
+    void _startCountdown();
+    void _resetAllAnswer();
+    void _handleAnswer(int answerIdx, int answerNumber);
+    void _reduceCountdown();
+    void _endGame();
 };
 
 #endif /* GameScene_hpp */

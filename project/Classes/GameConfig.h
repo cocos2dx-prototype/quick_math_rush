@@ -10,6 +10,7 @@
 
 static const float MATCH_MAX_TIME = 10.0f;
 static const float MATCH_MIN_TIME = 3.0f;
+static const float TIME_REDUCE_STEP = 0.2f;
 
 static const int TOTAL_ANSWER = 4;
 
