@@ -9,6 +9,7 @@
 #include "GameOverState.hpp"
 #include "GameConfig.h"
 #include "ui/CocosGUI.h"
+#include "StyleGuide.h"
 
 USING_NS_CC;
 
@@ -70,44 +71,43 @@ void GameOverState::initObjects() {
     
     // Background
     {
-        auto pPanel = LayerColor::create(Color4B(0, 0, 0, 255), 500, 300);
+        auto pPanel = LayerColor::create(Color4B::GRAY, PANEL_SIZE.width, PANEL_SIZE.height);
         this->addChild(pPanel, kChildTagPanel);
         pPanel->setAnchorPoint(Vec2::ANCHOR_MIDDLE);
-        pPanel->setPosition(Vec2(640.0f - pPanel->getBoundingBox().size.width * 0.5f, 560.0f - pPanel->getBoundingBox().size.height * 0.5f));
+        pPanel->setPosition(PANEL_POS);
         
         // Label GAME OVER
         {
-            auto pLabel = Label::createWithTTF("Game Over", "fonts/arial.ttf", 80.0f);
+            auto pLabel = Label::createWithTTF(PANEL_GAMEOVER_LABEL_GAMEOVER_TEXT, "fonts/arial.ttf", PANEL_GAMEOVER_LABEL_GAMEOVER_FONT_SIZE);
             pPanel->addChild(pLabel, kChildTagGameOver);
             pLabel->setAnchorPoint(Vec2::ANCHOR_MIDDLE);
             pLabel->setHorizontalAlignment(TextHAlignment::CENTER);
-            pLabel->setPosition(Vec2(300.0f, 400 - 100.0f));
+            pLabel->setPosition(PANEL_GAMEOVER_LABEL_GAMEOVER_POS);
             pLabel->enableBold();
         }
         
         // Label Score
         {
-            auto pLabel = Label::createWithTTF("Score: 0", "fonts/arial.ttf", 50.0f);
+            auto str = StringUtils::format(PANEL_GAMEOVER_LABEL_SCORE_TEXT.c_str(), 0);
+            auto pLabel = Label::createWithTTF(str, "fonts/arial.ttf", PANEL_GAMEOVER_LABEL_SCORE_FONT_SIZE);
             pPanel->addChild(pLabel, kChildTagEndScore);
             pLabel->setAnchorPoint(Vec2::ANCHOR_MIDDLE);
             pLabel->setHorizontalAlignment(TextHAlignment::CENTER);
             pLabel->enableBold();
-            pLabel->setPosition(Vec2(300.0f, 400 - 200.0f));
+            pLabel->setPosition(PANEL_GAMEOVER_LABEL_SCORE_POS);
             _pLblEndScore = pLabel;
         }
         
         // Button Restart
         {
             auto button = ui::Layout::create();
-            button->setContentSize(Size(200, 60));
+            button->setContentSize(BUTTON_RESTART_SIZE);
 
             button->setBackGroundColorType(
                 ui::Layout::BackGroundColorType::SOLID);
 
-            button->setBackGroundColor(Color3B(52, 152, 219));
-
+            button->setBackGroundColor(BUTTON_RESTART_COLOR);
             button->setTouchEnabled(true);
-
             button->addClickEventListener([this](Ref*) {
                 CCLOG("Clicked!");
                 _callback();
@@ -117,21 +117,23 @@ void GameOverState::initObjects() {
 
             pPanel->addChild(button, kChildTagBtnRestart);
 
-            auto label = Label::createWithTTF("ReStart", "fonts/arial.ttf", 28.0f);
+            auto label = Label::createWithTTF(BUTTON_RESTART_TEXT, "fonts/arial.ttf", BUTTON_RESTART_TEXT_FONT_SIZE);
 
-            label->setPosition(button->getContentSize() / 2);
+            label->setPosition(button->getContentSize() * 0.5f);
             label->enableBold();
 
             button->addChild(label);
             button->setAnchorPoint(Vec2::ANCHOR_MIDDLE);
-            button->setPosition(Vec2(300.0f, 100.0f));
+            button->setPosition(BUTTON_RESTART_POS);
         }
     }
 }
 
 #pragma mark - ### Public Methods ###
 void GameOverState::setEndScore(int score) {
-    
+    if (_pLblEndScore != nullptr) {
+        _pLblEndScore->setString(StringUtils::format("Score: %d", score));
+    }
 }
 
 void GameOverState::registerCB(std::function<void ()> callback) {

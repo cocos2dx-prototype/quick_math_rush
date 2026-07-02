@@ -28,4 +28,22 @@ static const std::array<cocos2d::Vec2, 4> CELL_POSITIONS= {
 
 static const std::string ADDITION_EQUATION = "%d %c %d";
 
+// Game Over State
+static const cocos2d::Size PANEL_SIZE = cocos2d::Size(500, 300);
+static const cocos2d::Vec2 PANEL_POS = cocos2d::Vec2(640.0f - PANEL_SIZE.width * 0.5f, 560.0f - PANEL_SIZE.height * 0.5f);
+
+static const cocos2d::Size BUTTON_RESTART_SIZE = cocos2d::Size(200, 60);
+static const cocos2d::Color3B BUTTON_RESTART_COLOR = cocos2d::Color3B(52, 152, 219);
+static const cocos2d::Vec2 BUTTON_RESTART_POS = cocos2d::Vec2(PANEL_SIZE.width * 0.5f, 50.0f);
+static const std::string BUTTON_RESTART_TEXT = "ReStart";
+static const float BUTTON_RESTART_TEXT_FONT_SIZE = 28.0f;
+
+static const std::string PANEL_GAMEOVER_LABEL_GAMEOVER_TEXT = "Game Over";
+static const float PANEL_GAMEOVER_LABEL_GAMEOVER_FONT_SIZE = 80.0f;
+static const cocos2d::Vec2 PANEL_GAMEOVER_LABEL_GAMEOVER_POS = cocos2d::Vec2(PANEL_SIZE.width * 0.5f, PANEL_SIZE.height - 60.0f);
+
+static const std::string PANEL_GAMEOVER_LABEL_SCORE_TEXT = "Score: %d";
+static const float PANEL_GAMEOVER_LABEL_SCORE_FONT_SIZE = 50.0f;
+static const cocos2d::Vec2 PANEL_GAMEOVER_LABEL_SCORE_POS = cocos2d::Vec2(PANEL_SIZE.width * 0.5f, PANEL_SIZE.height - 140.0f);;
+
 #endif /* StyleGuide_h */

@@ -124,7 +124,7 @@ void GameScene::initObjects() {
     
     {
         _manager = std::make_unique<MathGameManager>();
-        _manager->setMode(MathModeType::Addition);
+        _manager->setMode(MathModeType::Multiplication);
         _manager->setResultCallback([](bool correct, int streak) {
             if (correct) {
                 CCLOG("Correct! streak = %d", streak);
@@ -174,23 +174,22 @@ void GameScene::_startCountdown() {
     _pLblTimer->runAction(Sequence::create(countdown, finish, nullptr));
 }
 
-void GameScene::_resetAllAnswer() {
+void GameScene::_blockAllAnswers() {
     for (const auto& pair : _mapCellAnswerByIndex) {
         auto cellAnswer = pair.second;
         if (cellAnswer) {
-            cellAnswer->showDefaultAnswer();
+            cellAnswer->setTouchEnable(false);
         }
     }
 }
 
 void GameScene::_handleAnswer(int answerIdx, int answerNumber) {
+    _blockAllAnswers();
     _gameState = GameState::CHECKING_RESULT;
     _pLblTimer->stopAllActions();
-    
+    _addScore();
     auto cellAnswer = _mapCellAnswerByIndex.at(answerIdx);
     if (_manager->submitAnswer(answerNumber)) {
-        _score++;
-        _pLblScore->setString(StringUtils::format("Score: %d", _score));
         cellAnswer->showCorrectAnswer(false);
         Vector<FiniteTimeAction*> listActions;
         listActions.pushBack(DelayTime::create(TIME_WAITING_NEW_ROUND));
@@ -206,6 +205,11 @@ void GameScene::_handleAnswer(int answerIdx, int answerNumber) {
     }
 }
 
+void GameScene::_addScore() {
+    _score++;
+    _pLblScore->setString(StringUtils::format("Score: %d", _score));
+}
+
 void GameScene::_reduceCountdown() {
     _maxTimeCountDown -= TIME_REDUCE_STEP;
     _maxTimeCountDown = std::max(MATCH_MIN_TIME, _maxTimeCountDown);
@@ -219,14 +223,18 @@ void GameScene::_endGame() {
     
     auto pGameOverState = GameOverState::createGameOverState();
     this->addChild(pGameOverState, kChildTagGameOverState);
+    pGameOverState->setEndScore(_score);
     pGameOverState->registerCB([this](){
-        _score = 0;
-        _pLblScore->setString(StringUtils::format("Score: %d", _score));
-        
-        _manager->mathReset();
-        _maxTimeCountDown = MATCH_MAX_TIME;
+        _resetGame();
         _startRound();
     });
+}
+
+void GameScene::_resetGame() {
+    _score = 0;
+    _pLblScore->setString(StringUtils::format("Score: %d", _score));
+    _manager->mathReset();
+    _maxTimeCountDown = MATCH_MAX_TIME;
 }
 
 #pragma mark - ### Public Methods ###

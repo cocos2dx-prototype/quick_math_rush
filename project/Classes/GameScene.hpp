@@ -69,10 +69,12 @@ private:
     void _startRound();
     void _newQuestion();
     void _startCountdown();
-    void _resetAllAnswer();
+    void _blockAllAnswers();
     void _handleAnswer(int answerIdx, int answerNumber);
+    void _addScore();
     void _reduceCountdown();
     void _endGame();
+    void _resetGame();
 };
 
 #endif /* GameScene_hpp */

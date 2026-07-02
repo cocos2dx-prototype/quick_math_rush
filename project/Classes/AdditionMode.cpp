@@ -49,7 +49,7 @@ bool AdditionMode::submitAnswer(int selectedAnswer) {
     bool correct = (selectedAnswer == _currentQuestion.correctAnswer);
 
     if (correct) {
-//        ++_correctCount;
+        ++_correctCount;
     }
 
     if (_callback) {

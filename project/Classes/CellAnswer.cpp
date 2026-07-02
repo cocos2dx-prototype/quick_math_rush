@@ -152,6 +152,10 @@ void CellAnswer::setNumber(int number) {
     }
 }
 
+void CellAnswer::setTouchEnable(bool enable) {
+    _touchEnable = enable;
+}
+
 void CellAnswer::registerCB(std::function<void (int)> callback) {
     _callback = callback;
 }

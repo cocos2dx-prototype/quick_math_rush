@@ -20,7 +20,7 @@ void MathGameManager::setMode(MathModeType type) {
             break;
 
         case MathModeType::Multiplication:
-//            _mode = std::make_unique<MultiplicationMode>();
+            _mode = std::make_unique<MultiplicationMode>();
             break;
     }
 }
