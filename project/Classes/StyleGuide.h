@@ -10,6 +10,13 @@
 
 #include "cocos2d.h"
 
+static const cocos2d::Size BUTTON_SELECTION_MODE_SIZE = cocos2d::Size(200, 60);
+static const cocos2d::Color3B BUTTON_SELECTION_MODE_COLOR = cocos2d::Color3B(52, 152, 219);
+static const std::string ADDITION_MODE_TEXT = "Addition";
+static const std::string MULTIPLICATION_MODE_TEXT = "Multiplication";
+
+static const float MODE_TEXT_FONT_SIZE = 28.0f;
+
 static const float CELL_WIDTH  = 260.0f;
 static const float CELL_HEIGHT = 120.0f;
 static const float LABEL_NUMBER_FONT_SIZE = 50.0f;
@@ -26,7 +33,17 @@ static const std::array<cocos2d::Vec2, 4> CELL_POSITIONS= {
     cocos2d::Vec2(810.0f, 160.0f)
 };
 
-static const std::string ADDITION_EQUATION = "%d %c %d";
+static const std::string LABEL_SCORE_TEXT = "Score: %d";
+static const float LABEL_SCORE_FONT_SIZE = 25.0f;
+static cocos2d::Vec2 LABEL_SCORE_POS = cocos2d::Vec2(140.0f, 670.0f);
+
+static const std::string TIMER_SCORE_TEXT = "Timer: %.1f";
+static const float LABEL_TIMER_FONT_SIZE = 25.0f;
+static cocos2d::Vec2 LABEL_TIMER_POS = cocos2d::Vec2(640.0f, 670.0f);
+
+static const std::string EQUATION_TEXT = "%d %c %d";
+static const float EQUATION_FONT_SIZE = 100.0f;
+static cocos2d::Vec2 EQUATION_POS = cocos2d::Vec2(640.0f, 480.0f);
 
 // Game Over State
 static const cocos2d::Size PANEL_SIZE = cocos2d::Size(500, 300);

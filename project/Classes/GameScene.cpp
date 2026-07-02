@@ -10,6 +10,7 @@
 #include "StyleGuide.h"
 #include "GameConfig.h"
 #include "GameOverState.hpp"
+#include "SelectionMode.hpp"
 
 USING_NS_CC;
 
@@ -52,7 +53,6 @@ void GameScene::update(float delta) {
 
 void GameScene::onEnter() {
 	Scene::onEnter();
-    _startRound();
 }
 
 void GameScene::onExit() {
@@ -70,35 +70,43 @@ void GameScene::initValues() {
 }
 
 void GameScene::initObjects() {
+    auto pSelectionMode = SelectionMode::createSelectionMode();
+    this->addChild(pSelectionMode, kChildTagSelectionMode);
+    pSelectionMode->registerCB([this](MathModeType mode){
+        _renderGameMode(mode);
+    });
+}
+
+void GameScene::_renderGameMode(MathModeType mode) {
     // Score
     {
-        auto pLabel = Label::createWithTTF("Score: 0", "fonts/arial.ttf", 25.0f);
+        auto pLabel = Label::createWithTTF(StringUtils::format(LABEL_SCORE_TEXT.c_str(), 0), "fonts/arial.ttf", LABEL_SCORE_FONT_SIZE);
         this->addChild(pLabel, kChildTagLblScore);
         pLabel->setAnchorPoint(Vec2::ANCHOR_TOP_LEFT);
         pLabel->setHorizontalAlignment(TextHAlignment::LEFT);
-        pLabel->setPosition(Vec2(140.0f, 670.0f));
+        pLabel->setPosition(LABEL_SCORE_POS);
         pLabel->enableBold();
         _pLblScore = pLabel;
     }
     
     // Timer
     {
-        auto pLabel = Label::createWithTTF("Timer: 10.0", "fonts/arial.ttf", 25.0f);
+        auto pLabel = Label::createWithTTF(StringUtils::format(TIMER_SCORE_TEXT.c_str(), MATCH_MAX_TIME), "fonts/arial.ttf", LABEL_TIMER_FONT_SIZE);
         this->addChild(pLabel, kChildTagLblTimer);
         pLabel->setAnchorPoint(Vec2::ANCHOR_MIDDLE_TOP);
         pLabel->setHorizontalAlignment(TextHAlignment::CENTER);
-        pLabel->setPosition(Vec2(640.0f, 670.0f));
+        pLabel->setPosition(LABEL_TIMER_POS);
         pLabel->enableBold();
         _pLblTimer = pLabel;
     }
     
     // Label Equation
     {
-        auto pLabel = Label::createWithTTF("A + B", "fonts/arial.ttf", 100.0f);
+        auto pLabel = Label::createWithTTF(StringUtils::format(EQUATION_TEXT.c_str(), 0, "+", 0), "fonts/arial.ttf", EQUATION_FONT_SIZE);
         this->addChild(pLabel, kChildTagLblEquation);
         pLabel->setAnchorPoint(Vec2::ANCHOR_MIDDLE);
         pLabel->setHorizontalAlignment(TextHAlignment::CENTER);
-        pLabel->setPosition(Vec2(640.0f, 480.0f));
+        pLabel->setPosition(EQUATION_POS);
         pLabel->enableBold();
         _pLblEquation = pLabel;
     }
@@ -124,7 +132,7 @@ void GameScene::initObjects() {
     
     {
         _manager = std::make_unique<MathGameManager>();
-        _manager->setMode(MathModeType::Multiplication);
+        _manager->setMode(mode);
         _manager->setResultCallback([](bool correct, int streak) {
             if (correct) {
                 CCLOG("Correct! streak = %d", streak);
@@ -133,6 +141,7 @@ void GameScene::initObjects() {
             }
         });
     }
+    _startRound();
 }
 
 void GameScene::_startRound() {
@@ -150,7 +159,7 @@ void GameScene::_newQuestion() {
         cellAnswer->setNumber(answer);
     }
     
-    std::string strEquation = StringUtils::format(ADDITION_EQUATION.c_str(), q.A, q.op, q.B);
+    std::string strEquation = StringUtils::format(EQUATION_TEXT.c_str(), q.A, q.op, q.B);
     _pLblEquation->setString(strEquation);
 }
 

@@ -132,7 +132,7 @@ void GameOverState::initObjects() {
 #pragma mark - ### Public Methods ###
 void GameOverState::setEndScore(int score) {
     if (_pLblEndScore != nullptr) {
-        _pLblEndScore->setString(StringUtils::format("Score: %d", score));
+        _pLblEndScore->setString(StringUtils::format(PANEL_GAMEOVER_LABEL_SCORE_TEXT.c_str(), score));
     }
 }
 

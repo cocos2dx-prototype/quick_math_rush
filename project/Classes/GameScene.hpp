@@ -21,6 +21,7 @@ public:
 public:
 	enum ChildTag {
         None = 0,
+        kChildTagSelectionMode,
         kChildTagLblScore,
         kChildTagLblTimer,
         kChildTagLblEquation,
@@ -65,6 +66,7 @@ public:
 private:
 	void initValues();
 	void initObjects();
+    void _renderGameMode(MathModeType mode);
     
     void _startRound();
     void _newQuestion();
