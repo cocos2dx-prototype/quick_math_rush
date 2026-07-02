@@ -16,9 +16,13 @@ class AdditionMode : public IMathMode
 public:
     AdditionMode();
 
-    Question getQuestion() override;
+    Question getNewQuestion() override;
 
     bool submitAnswer(int selectedAnswer) override;
+    
+    Question getCurrentQuestion() override;
+    
+    void reset() override;
 
 private:
     int randomInt(int min, int max);

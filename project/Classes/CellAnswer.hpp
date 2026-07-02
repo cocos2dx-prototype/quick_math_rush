@@ -62,7 +62,7 @@ public:
     void setTouchEnable(bool enable);
     void registerCB(std::function<void (int)> callback);
     void showDefaultAnswer();
-    void showRightAnswer(bool isAuto);
+    void showCorrectAnswer(bool isAuto);
     void showWrongAnswer();
 };
 

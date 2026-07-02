@@ -25,12 +25,20 @@ void MathGameManager::setMode(MathModeType type) {
     }
 }
 
-Question MathGameManager::getQuestion() {
+Question MathGameManager::getNewQuestion() {
     if (!_mode) {
         return Question{};
     }
 
-    return _mode->getQuestion();
+    return _mode->getNewQuestion();
+}
+
+Question MathGameManager::getCurrentQuestion() {
+    if (!_mode) {
+        return Question{};
+    }
+
+    return _mode->getCurrentQuestion();
 }
 
 bool MathGameManager::submitAnswer(int answer) {
@@ -49,4 +57,10 @@ void MathGameManager::setResultCallback(ResultCallback callback) {
 
 MathModeType MathGameManager::getCurrentMode() const {
     return _currentMode;
+}
+
+void MathGameManager::mathReset() {
+    if (_mode) {
+        _mode->reset();
+    }
 }

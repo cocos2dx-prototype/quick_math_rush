@@ -24,7 +24,8 @@ public:
         kChildTagLblScore,
         kChildTagLblTimer,
         kChildTagLblEquation,
-        kChildTagCellAnswer
+        kChildTagCellAnswer,
+        kChildTagGameOverState,
 	};
 
 public:
@@ -56,6 +57,8 @@ private:
     std::map<int, CellAnswer*> _mapCellAnswerByIndex;
     
     std::unique_ptr<MathGameManager> _manager;
+    
+    GameState _gameState = GameState::NONE;
 public:
 
 #pragma mark - ### Class Methods ###
@@ -63,7 +66,7 @@ private:
 	void initValues();
 	void initObjects();
     
-    void _startGame();
+    void _startRound();
     void _newQuestion();
     void _startCountdown();
     void _resetAllAnswer();

@@ -26,13 +26,17 @@ public:
 
     void setMode(MathModeType type);
 
-    Question getQuestion();
+    Question getNewQuestion();
+    
+    Question getCurrentQuestion();
 
     bool submitAnswer(int answer);
 
     void setResultCallback(ResultCallback callback);
 
     MathModeType getCurrentMode() const;
+    
+    void mathReset();
 
 private:
     std::unique_ptr<IMathMode> _mode;

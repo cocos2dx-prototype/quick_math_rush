@@ -15,6 +15,14 @@ enum class MathModeType {
     Multiplication
 };
 
+enum class GameState {
+    NONE = 0,
+    START_ROUND,
+    CHECKING_RESULT,
+    END_ROUND,
+    FINISH_GAME,
+};
+
 struct Question {
     int A = 0;
     int B = 0;

@@ -19,13 +19,18 @@ public:
 
     virtual ~IMathMode() = default;
 
-    virtual Question getQuestion() = 0;
+    virtual Question getNewQuestion() = 0;
 
     virtual bool submitAnswer(int selectedAnswer) = 0;
+    
+    virtual Question getCurrentQuestion() = 0;
 
+    virtual void reset() = 0;
+    
     void setResultCallback(ResultCallback callback) {
         _callback = std::move(callback);
     }
+    
 
 protected:
 

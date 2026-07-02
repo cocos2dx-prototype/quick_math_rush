@@ -14,6 +14,8 @@ static const float TIME_REDUCE_STEP = 0.2f;
 
 static const int TOTAL_ANSWER = 4;
 
+static const float TIME_WAITING_NEW_ROUND = 1.0f;
+
 // Addition Mode Config
 static const std::array<int, 6> OFFSETS_WRONG_ANSWER = { -3, -2, -1, 1, 2, 3 };
 static const int CLAMP_MIN_ANSWER = 2;

@@ -9,6 +9,7 @@
 #include "GameScene.hpp"
 #include "StyleGuide.h"
 #include "GameConfig.h"
+#include "GameOverState.hpp"
 
 USING_NS_CC;
 
@@ -51,7 +52,7 @@ void GameScene::update(float delta) {
 
 void GameScene::onEnter() {
 	Scene::onEnter();
-    _startGame();
+    _startRound();
 }
 
 void GameScene::onExit() {
@@ -134,13 +135,14 @@ void GameScene::initObjects() {
     }
 }
 
-void GameScene::_startGame() {
+void GameScene::_startRound() {
+    _gameState = GameState::START_ROUND;
     _newQuestion();
     _startCountdown();
 }
 
 void GameScene::_newQuestion() {
-    Question q = _manager->getQuestion();
+    Question q = _manager->getNewQuestion();
     for (int i = 0; i < q.answers.size(); i++) {
         int answer = q.answers[i];
         auto cellAnswer = _mapCellAnswerByIndex.at(i);
@@ -182,14 +184,25 @@ void GameScene::_resetAllAnswer() {
 }
 
 void GameScene::_handleAnswer(int answerIdx, int answerNumber) {
+    _gameState = GameState::CHECKING_RESULT;
+    _pLblTimer->stopAllActions();
+    
     auto cellAnswer = _mapCellAnswerByIndex.at(answerIdx);
     if (_manager->submitAnswer(answerNumber)) {
-        cellAnswer->showRightAnswer(false);
-        _reduceCountdown();
-        _newQuestion();
-        _startCountdown();
+        _score++;
+        _pLblScore->setString(StringUtils::format("Score: %d", _score));
+        cellAnswer->showCorrectAnswer(false);
+        Vector<FiniteTimeAction*> listActions;
+        listActions.pushBack(DelayTime::create(TIME_WAITING_NEW_ROUND));
+        listActions.pushBack(CallFunc::create([this](){
+            _reduceCountdown();
+            _startRound();
+        }));
+        this->stopAllActions();
+        this->runAction(Sequence::create(listActions));
     } else {
         cellAnswer->showWrongAnswer();
+        _endGame();
     }
 }
 
@@ -199,7 +212,21 @@ void GameScene::_reduceCountdown() {
 }
 
 void GameScene::_endGame() {
+    Question currentQuestion = _manager->getCurrentQuestion();
+    int correctIdx = currentQuestion.correctIndex;
+    auto cellAnswer = _mapCellAnswerByIndex.at(correctIdx);
+    cellAnswer->showCorrectAnswer(true);
     
+    auto pGameOverState = GameOverState::createGameOverState();
+    this->addChild(pGameOverState, kChildTagGameOverState);
+    pGameOverState->registerCB([this](){
+        _score = 0;
+        _pLblScore->setString(StringUtils::format("Score: %d", _score));
+        
+        _manager->mathReset();
+        _maxTimeCountDown = MATCH_MAX_TIME;
+        _startRound();
+    });
 }
 
 #pragma mark - ### Public Methods ###

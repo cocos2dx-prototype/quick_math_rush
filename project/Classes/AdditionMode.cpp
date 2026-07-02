@@ -15,7 +15,7 @@ AdditionMode::AdditionMode()
 {
 }
 
-Question AdditionMode::getQuestion()
+Question AdditionMode::getNewQuestion()
 {
     const int minValue = ADDITIONMODE_MIN_VALUE + _correctCount * ADDITIONMODE_INCREASE_MIN_VALUE;
     const int maxValue = ADDITIONMODE_MAX_VALUE + _correctCount * ADDITIONMODE_INCREASE_MAX_VALUE;
@@ -49,7 +49,7 @@ bool AdditionMode::submitAnswer(int selectedAnswer) {
     bool correct = (selectedAnswer == _currentQuestion.correctAnswer);
 
     if (correct) {
-        ++_correctCount;
+//        ++_correctCount;
     }
 
     if (_callback) {
@@ -57,6 +57,14 @@ bool AdditionMode::submitAnswer(int selectedAnswer) {
     }
 
     return correct;
+}
+
+Question AdditionMode::getCurrentQuestion() {
+    return _currentQuestion;
+}
+
+void AdditionMode::reset() {
+    _correctCount = 0;
 }
 
 int AdditionMode::randomInt(int min, int max) {

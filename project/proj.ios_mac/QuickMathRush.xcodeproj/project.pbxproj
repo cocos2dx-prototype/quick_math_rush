@@ -49,6 +49,8 @@
 		C8133FF22FF4E6EE00AC663B /* MathGameManager.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FF02FF4E6EE00AC663B /* MathGameManager.cpp */; };
 		C8133FF52FF4E72100AC663B /* MultiplicationMode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */; };
 		C8133FF62FF4E72100AC663B /* MultiplicationMode.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */; };
+		C820B8082FF661210027E6E9 /* GameOverState.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C820B8072FF661210027E6E9 /* GameOverState.cpp */; };
+		C820B8092FF661210027E6E9 /* GameOverState.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C820B8072FF661210027E6E9 /* GameOverState.cpp */; };
 		D44C620C132DFF330009C878 /* OpenAL.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620B132DFF330009C878 /* OpenAL.framework */; };
 		D44C620E132DFF430009C878 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620D132DFF430009C878 /* AVFoundation.framework */; };
 		D44C6210132DFF4E0009C878 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D44C620F132DFF4E0009C878 /* AudioToolbox.framework */; };
@@ -144,6 +146,8 @@
 		C8133FF02FF4E6EE00AC663B /* MathGameManager.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MathGameManager.cpp; sourceTree = "<group>"; };
 		C8133FF32FF4E72100AC663B /* MultiplicationMode.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = MultiplicationMode.hpp; sourceTree = "<group>"; };
 		C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MultiplicationMode.cpp; sourceTree = "<group>"; };
+		C820B8062FF661210027E6E9 /* GameOverState.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = GameOverState.hpp; sourceTree = "<group>"; };
+		C820B8072FF661210027E6E9 /* GameOverState.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = GameOverState.cpp; sourceTree = "<group>"; };
 		D44C620B132DFF330009C878 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		D44C620D132DFF430009C878 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		D44C620F132DFF4E0009C878 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
@@ -301,6 +305,8 @@
 				C8133FF02FF4E6EE00AC663B /* MathGameManager.cpp */,
 				C8133FF32FF4E72100AC663B /* MultiplicationMode.hpp */,
 				C8133FF42FF4E72100AC663B /* MultiplicationMode.cpp */,
+				C820B8062FF661210027E6E9 /* GameOverState.hpp */,
+				C820B8072FF661210027E6E9 /* GameOverState.cpp */,
 			);
 			name = Classes;
 			path = ../Classes;
@@ -460,6 +466,7 @@
 				46880B8819C43A87006E1F66 /* AppDelegate.cpp in Sources */,
 				1AF87B8A1F6F7822007BE51C /* main.m in Sources */,
 				C8133FEE2FF4E3C900AC663B /* AdditionMode.cpp in Sources */,
+				C820B8082FF661210027E6E9 /* GameOverState.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -468,6 +475,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				46880B8919C43A87006E1F66 /* AppDelegate.cpp in Sources */,
+				C820B8092FF661210027E6E9 /* GameOverState.cpp in Sources */,
 				C8133FED2FF4E3C900AC663B /* AdditionMode.cpp in Sources */,
 				C8133FE02FF40C0C00AC663B /* GameScene.cpp in Sources */,
 				C8133FF22FF4E6EE00AC663B /* MathGameManager.cpp in Sources */,
