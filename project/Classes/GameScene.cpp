@@ -65,8 +65,6 @@ void GameScene::initValues() {
 	_winSize = Director::getInstance()->getWinSize();
 	_center = _winSize * 0.5f;
 	_safeArea = Director::getInstance()->getSafeAreaRect();
-    
-    _maxTimeCountDown = MATCH_MAX_TIME;
 }
 
 void GameScene::initObjects() {
@@ -141,6 +139,7 @@ void GameScene::_renderGameMode(MathModeType mode) {
             }
         });
     }
+    _resetGame();
     _startRound();
 }
 

@@ -169,7 +169,7 @@ void CellAnswer::showDefaultAnswer() {
 void CellAnswer::showCorrectAnswer(bool isAuto) {
     _touchEnable = false;
     
-    Color4F answerColor = isAuto ? AUTO_CORRECT_ANSWER_COLOR : MANUAL_CORRENT_ANSWER_COLOR;
+    Color4F answerColor = isAuto ? AUTO_CORRECT_ANSWER_COLOR : MANUAL_CORRECT_ANSWER_COLOR;
     _drawRectByColor(_drawNode, answerColor);
     _pLblNumber->setColor(Color3B::BLACK);
     this->stopAllActions();

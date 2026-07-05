@@ -10,10 +10,10 @@
 
 #include "cocos2d.h"
 
-static const cocos2d::Size BUTTON_SELECTION_MODE_SIZE = cocos2d::Size(200, 60);
+static const cocos2d::Size BUTTON_SELECTION_MODE_SIZE = cocos2d::Size(250, 60);
 static const cocos2d::Color3B BUTTON_SELECTION_MODE_COLOR = cocos2d::Color3B(52, 152, 219);
-static const std::string ADDITION_MODE_TEXT = "Addition";
-static const std::string MULTIPLICATION_MODE_TEXT = "Multiplication";
+static const std::string ADDITION_MODE_TEXT = "ADDITION";
+static const std::string MULTIPLICATION_MODE_TEXT = "MULTIPLICATION";
 
 static const float MODE_TEXT_FONT_SIZE = 28.0f;
 
@@ -23,7 +23,7 @@ static const float LABEL_NUMBER_FONT_SIZE = 50.0f;
 
 static const cocos2d::Color4F DEFAULT_ANSWER_COLOR    = cocos2d::Color4F(cocos2d::Color4B(34, 35, 39 , 255));   // GRAY
 static const cocos2d::Color4F WRONG_ANSWER_COLOR  = cocos2d::Color4F(cocos2d::Color4B(251, 48, 48 , 255));  // RED
-static const cocos2d::Color4F MANUAL_CORRENT_ANSWER_COLOR = cocos2d::Color4F(cocos2d::Color4B(81, 207, 61 , 255));  // GREEN
+static const cocos2d::Color4F MANUAL_CORRECT_ANSWER_COLOR = cocos2d::Color4F(cocos2d::Color4B(81, 207, 61 , 255));  // GREEN
 static const cocos2d::Color4F AUTO_CORRECT_ANSWER_COLOR = cocos2d::Color4F(cocos2d::Color4B(48, 48, 207 , 255));  // BLUE
 
 static const std::array<cocos2d::Vec2, 4> CELL_POSITIONS= {

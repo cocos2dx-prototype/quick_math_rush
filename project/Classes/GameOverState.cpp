@@ -39,34 +39,13 @@ bool GameOverState::init() {
 	}
 
 	{
-		this->initValues();
 		this->initObjects();
 	}
     
 	return true;
 }
 
-void GameOverState::update(float delta) {
-	Node::update(delta);
-}
-
-void GameOverState::onEnter() {
-	Node::onEnter();
-
-}
-
-void GameOverState::onExit() {
-	Node::onExit();
-	
-}
-
 #pragma mark - ### Private Methods ###
-void GameOverState::initValues() {
-	_winSize = Director::getInstance()->getWinSize();
-	_center = _winSize * 0.5f;
-
-}
-
 void GameOverState::initObjects() {
     
     // Background

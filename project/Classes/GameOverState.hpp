@@ -30,22 +30,15 @@ public:
 
 private:
 	virtual bool init();
-	virtual void update(float delta);
-	virtual void onEnter();
-	virtual void onExit();
 
 #pragma mark - ### Class Attributes ###
 private:
-	cocos2d::Size _winSize;
-	cocos2d::Vec2 _center;
-
     cocos2d::Label* _pLblEndScore = nullptr;
     std::function<void()> _callback;
 public:
 
 #pragma mark - ### Class Methods ###
 private:
-	void initValues();
 	void initObjects();
 
 public:
